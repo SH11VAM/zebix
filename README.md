@@ -47,8 +47,26 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Brand gradient: **blue → purple → cyan**.
 
+## Pages
+
+| Route            | Description                                                            |
+| ---------------- | --------------------------------------------------------------------- |
+| `/`              | Homepage — hero, services, results, process, testimonials, CTA        |
+| `/about`         | Mission, vision, values, journey timeline, leadership, stats          |
+| `/services`      | All 9 services with feature lists + engagement process                |
+| `/pricing`       | 3 plans (Starter / Growth / Enterprise), billing toggle, custom quote, FAQ |
+| `/blog`          | Magazine layout with live category filtering                          |
+| `/blog/[slug]`   | Full article pages (statically generated) with related posts          |
+| `/contact`       | Lead/audit form with success state, contact info, map, FAQ            |
+
+All pages share `PageHero`, `CtaBand`, `SectionHeading`, `Reveal`, `CountUp`, and `Faq`
+primitives in `components/ui`. Blog content lives in `lib/blog.ts`.
+
+> The contact form is front-end only — wire it to your CRM/email API
+> (e.g. a Next.js route handler) when ready. Look for the note in
+> `components/contact-form.tsx`.
+
 ## Next steps
 
-The homepage is complete. Sub-pages from the brief (About, Services detail, Portfolio,
-Case Studies, Pricing, Blog, Careers, Contact) can be added as routes under `app/`,
-reusing the shared `components/ui` primitives.
+Optional additions from the original brief: Case Studies, Careers, and per-service
+detail pages — all can reuse the existing primitives.

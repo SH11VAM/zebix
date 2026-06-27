@@ -39,7 +39,7 @@ export function Services() {
       <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((s, i) => (
           <motion.a
-            href="#contact"
+            href="/services"
             key={s.title}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}

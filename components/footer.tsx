@@ -6,21 +6,39 @@ import { Github, Linkedin, Twitter, Send, ArrowUp } from "lucide-react";
 const columns = [
   {
     title: "Services",
-    links: ["SEO", "Paid Advertising", "Social Media", "Content Marketing", "Web & CRO"],
+    links: [
+      { label: "SEO", href: "/services" },
+      { label: "Paid Advertising", href: "/services" },
+      { label: "Social Media", href: "/services" },
+      { label: "Content Marketing", href: "/services" },
+      { label: "Web & CRO", href: "/services" },
+    ],
   },
   {
     title: "Company",
-    links: ["About", "Results", "Case Studies", "Careers", "Blog"],
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Results", href: "/#products" },
+      { label: "Blog", href: "/blog" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "Contact", href: "/contact" },
+    ],
   },
   {
     title: "Resources",
-    links: ["Free Growth Audit", "Pricing", "Support", "Contact", "FAQ"],
+    links: [
+      { label: "Free Growth Audit", href: "/contact" },
+      { label: "Case Studies", href: "/#products" },
+      { label: "Our Process", href: "/#process" },
+      { label: "Industries", href: "/#industries" },
+      { label: "FAQ", href: "/contact" },
+    ],
   },
 ];
 
 export function Footer() {
   return (
-    <footer id="contact" className="relative mt-24 border-t border-black/[0.06] dark:border-white/[0.08]">
+    <footer className="relative mt-24 border-t border-black/[0.06] dark:border-white/[0.08]">
       <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-transparent to-brand-blue/[0.04]" />
       <div className="section-padding py-16">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
@@ -75,13 +93,13 @@ export function Footer() {
                 <h4 className="text-sm font-semibold">{col.title}</h4>
                 <ul className="mt-4 space-y-3">
                   {col.links.map((link) => (
-                    <li key={link}>
-                      <a
-                        href="#"
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
                         className="text-sm text-black/55 transition-colors hover:text-brand-purple dark:text-white/55 dark:hover:text-cyan-300"
                       >
-                        {link}
-                      </a>
+                        {link.label}
+                      </Link>
                     </li>
                   ))}
                 </ul>

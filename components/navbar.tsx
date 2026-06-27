@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 import {
   Menu,
   X,
@@ -26,10 +27,9 @@ const services = [
 ];
 
 const navLinks = [
-  { label: "Results", href: "#products" },
-  { label: "Process", href: "#process" },
-  { label: "Industries", href: "#industries" },
-  { label: "Why Us", href: "#why" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Blog", href: "/blog" },
+  { label: "About", href: "/about" },
 ];
 
 export function Navbar() {
@@ -59,10 +59,7 @@ export function Navbar() {
         }`}
       >
         <Link href="/" className="flex items-center gap-2 px-1">
-          <span className="grid h-8 w-8 place-items-center rounded-xl bg-brand-gradient text-sm font-bold text-white">
-            Z
-          </span>
-          <span className="text-lg font-semibold tracking-tight">ZediaX</span>
+          <span><Image src="/image/Zlogo.png" alt="ZediaX Logo" width={120} height={120} /></span>
         </Link>
 
         <div className="hidden items-center gap-1 lg:flex">
@@ -90,7 +87,7 @@ export function Navbar() {
                     {services.map((s) => (
                       <Link
                         key={s.label}
-                        href="#services"
+                        href="/services"
                         className="group flex items-start gap-3 rounded-2xl p-3 transition-colors hover:bg-black/[0.04] dark:hover:bg-white/[0.06]"
                       >
                         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-gradient/10 text-brand-purple dark:text-cyan-300">
@@ -124,7 +121,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <Link
-            href="#contact"
+            href="/contact"
             className="hidden rounded-xl bg-brand-gradient px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-purple/20 transition-transform hover:scale-[1.03] sm:inline-flex"
           >
             Free Growth Audit
@@ -153,7 +150,7 @@ export function Navbar() {
               exit={{ y: -16, opacity: 0 }}
               className="flex flex-col gap-1 rounded-3xl glass-strong p-4 shadow-2xl"
             >
-              {[{ label: "Services", href: "#services" }, ...navLinks].map((l) => (
+              {[{ label: "Services", href: "/services" }, ...navLinks].map((l) => (
                 <Link
                   key={l.label}
                   href={l.href}
@@ -164,7 +161,7 @@ export function Navbar() {
                 </Link>
               ))}
               <Link
-                href="#contact"
+                href="/contact"
                 onClick={() => setMobileOpen(false)}
                 className="mt-2 rounded-2xl bg-brand-gradient px-4 py-3 text-center text-base font-semibold text-white"
               >

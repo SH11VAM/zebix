@@ -49,7 +49,7 @@ export function Hero() {
 
           <motion.div {...float(0.3)} className="mt-8 flex flex-wrap items-center gap-3">
             <Link
-              href="#contact"
+              href="/contact"
               className="group inline-flex items-center gap-2 rounded-2xl bg-brand-gradient px-6 py-3.5 text-sm font-semibold text-white shadow-xl shadow-brand-purple/25 transition-transform hover:scale-[1.03]"
             >
               Get a Free Growth Audit

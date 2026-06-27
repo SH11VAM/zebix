@@ -1,8 +1,22 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { ArrowUpRight, TrendingUp } from "lucide-react";
 import { SectionHeading } from "../ui/section-heading";
+
+const container: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08 } },
+};
+
+const card: Variants = {
+  hidden: { opacity: 0, y: 28 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+  },
+};
 
 const products = [
   {
@@ -54,16 +68,17 @@ export function FeaturedProducts() {
         />
       </div>
 
-      <div className="mt-14 flex gap-6 overflow-x-auto px-6 pb-6 [scrollbar-width:none] md:px-10 lg:px-16 [&::-webkit-scrollbar]:hidden">
-        <div className="flex gap-6 md:mx-auto md:max-w-7xl">
-          {products.map((p, i) => (
+      <motion.div
+        variants={container}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-60px" }}
+        className="mt-14 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-6 [scrollbar-width:none] md:px-10 lg:mx-auto lg:grid lg:max-w-7xl lg:grid-cols-4 lg:overflow-visible lg:px-16 [&::-webkit-scrollbar]:hidden">
+          {products.map((p) => (
             <motion.article
               key={p.name}
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative w-[300px] shrink-0 overflow-hidden rounded-3xl glass p-1.5 sm:w-[360px]"
+              variants={card}
+              className="group relative w-[80vw] max-w-[340px] shrink-0 snap-start overflow-hidden rounded-3xl glass p-1.5 sm:w-[340px] lg:w-auto lg:max-w-none"
             >
               <div className={`relative h-44 overflow-hidden rounded-[20px] bg-gradient-to-br ${p.gradient}`}>
                 <div className="absolute inset-0 opacity-30 [background-image:radial-gradient(circle_at_30%_20%,white,transparent_40%)]" />
@@ -104,8 +119,7 @@ export function FeaturedProducts() {
               </div>
             </motion.article>
           ))}
-        </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

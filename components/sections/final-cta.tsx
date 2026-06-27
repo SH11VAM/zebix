@@ -27,13 +27,13 @@ export function FinalCta() {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
-              href="#contact"
+              href="/contact"
               className="group inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-sm font-semibold text-ink-950 shadow-xl transition-transform hover:scale-[1.03]"
             >
               <CalendarCheck className="h-4 w-4" /> Book Free Consultation
             </Link>
             <Link
-              href="#contact"
+              href="/contact"
               className="group inline-flex items-center gap-2 rounded-2xl border border-white/40 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/20"
             >
               Request Proposal
